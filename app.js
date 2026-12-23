@@ -48,19 +48,25 @@
     return Object.values(window.PHONICS_WORDS).flat();
   }
 
+  const recentWords = [];
+
   function pickWords(vowel, length, count) {
     let pool = vowel === "mix" ? allWords() : window.PHONICS_WORDS[vowel];
     if (length !== "mix") {
       const matching = pool.filter((item) => item.word.length === Number(length));
       if (matching.length) pool = matching;
     }
-    const unique = shuffle(pool);
-    if (!unique.length) return [];
-    const queue = [];
-    while (queue.length < count) {
-      queue.push(...shuffle(unique));
-    }
-    return queue.slice(0, count);
+    const unused = shuffle(pool.filter((item) => !recentWords.includes(item.word)));
+    const used = pool
+      .filter((item) => recentWords.includes(item.word))
+      .sort((a, b) => recentWords.indexOf(a.word) - recentWords.indexOf(b.word));
+    const chosen = [...unused, ...used].slice(0, Math.min(count, pool.length));
+    chosen.forEach((item) => {
+      const i = recentWords.indexOf(item.word);
+      if (i >= 0) recentWords.splice(i, 1);
+      recentWords.push(item.word);
+    });
+    return chosen;
   }
 
   function currentWord() {
@@ -73,7 +79,7 @@
   let speakToken = 0;
 
   function audioUrl(kind, name) {
-    return `audio/${kind}/${name}.mp3?v=phonics4`;
+    return `audio/${kind}/${name}.mp3?v=phonics5`;
   }
 
   function getAudio(src) {
