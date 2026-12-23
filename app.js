@@ -28,6 +28,8 @@
     screen: "home",
     game: "sound-boxes",
     vowel: "a",
+    length: 3,
+    roundCount: 5,
     queue: [],
     index: 0,
     stars: 0,
@@ -43,12 +45,23 @@
     return arr;
   }
 
-  function pickWords(vowel, count = 6) {
-    if (vowel === "mix") {
-      const all = Object.values(window.PHONICS_WORDS).flat();
-      return shuffle(all).slice(0, count);
+  function allWords() {
+    return Object.values(window.PHONICS_WORDS).flat();
+  }
+
+  function pickWords(vowel, length, count) {
+    let pool = vowel === "mix" ? allWords() : window.PHONICS_WORDS[vowel];
+    if (length !== "mix") {
+      const matching = pool.filter((item) => item.word.length === Number(length));
+      if (matching.length) pool = matching;
     }
-    return shuffle(window.PHONICS_WORDS[vowel]).slice(0, count);
+    const unique = shuffle(pool);
+    if (!unique.length) return [];
+    const queue = [];
+    while (queue.length < count) {
+      queue.push(...shuffle(unique));
+    }
+    return queue.slice(0, count);
   }
 
   function currentWord() {
@@ -61,7 +74,7 @@
   let speakToken = 0;
 
   function audioUrl(kind, name) {
-    return `audio/${kind}/${name}.mp3?v=phonics2`;
+    return `audio/${kind}/${name}.mp3?v=phonics3`;
   }
 
   function getAudio(src) {
@@ -232,7 +245,17 @@
         </div>
 
         <div class="panel">
-          <h2>2. Pick a game</h2>
+          <h2>2. Pick word length</h2>
+          <div class="grid length-grid" id="length-picks"></div>
+        </div>
+
+        <div class="panel">
+          <h2>3. How many words?</h2>
+          <div class="grid count-grid" id="count-picks"></div>
+        </div>
+
+        <div class="panel">
+          <h2>4. Pick a game</h2>
           <div class="grid" id="game-picks"></div>
         </div>
 
@@ -264,6 +287,41 @@
       vowelPicks.appendChild(btn);
     });
 
+    const lengthPicks = app.querySelector("#length-picks");
+    Object.entries(window.LENGTH_LABELS).forEach(([key, info]) => {
+      const value = key === "mix" ? "mix" : Number(key);
+      const btn = document.createElement("button");
+      btn.className = `choice${state.length === value ? " selected" : ""}`;
+      btn.type = "button";
+      btn.innerHTML = `
+        <span class="emoji">${info.emoji}</span>
+        <span class="label">${info.title}</span>
+        <span class="sub">${info.sub}</span>
+      `;
+      btn.addEventListener("click", () => {
+        state.length = value;
+        renderHome();
+      });
+      lengthPicks.appendChild(btn);
+    });
+
+    const countPicks = app.querySelector("#count-picks");
+    window.ROUND_COUNTS.forEach((count) => {
+      const btn = document.createElement("button");
+      btn.className = `choice${state.roundCount === count ? " selected" : ""}`;
+      btn.type = "button";
+      btn.innerHTML = `
+        <span class="emoji">${count === 5 ? "🖐️" : count === 10 ? "🔟" : "🎯"}</span>
+        <span class="label">${count} words</span>
+        <span class="sub">${count === 5 ? "a short round" : count === 10 ? "a medium round" : "a long round"}</span>
+      `;
+      btn.addEventListener("click", () => {
+        state.roundCount = count;
+        renderHome();
+      });
+      countPicks.appendChild(btn);
+    });
+
     const gamePicks = app.querySelector("#game-picks");
     GAMES.forEach((game) => {
       const btn = document.createElement("button");
@@ -285,7 +343,7 @@
   }
 
   function startGame() {
-    state.queue = pickWords(state.vowel, 6);
+    state.queue = pickWords(state.vowel, state.length, state.roundCount);
     state.index = 0;
     state.stars = 0;
     state.screen = "play";
@@ -456,8 +514,8 @@
   function mountMissing(root, item) {
     const { area, feedback } = mountPrompt(root, item, "Which letter is missing?");
     const letters = item.word.split("");
-    // Prefer middle vowel for early phonics practice
-    const blankIndex = 1;
+    const vowelSpot = letters.findIndex((letter) => "aeiou".includes(letter));
+    const blankIndex = vowelSpot >= 0 ? vowelSpot : 1;
     const answer = letters[blankIndex];
     const choices = shuffle([answer, ...distractors(item.word, 2)]);
 

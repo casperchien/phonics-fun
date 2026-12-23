@@ -23,6 +23,16 @@ WORDS = [
     "pig", "dig", "big", "sit", "pin", "tin", "lip", "zip", "kid", "win",
     "dog", "fog", "hop", "top", "pot", "hot", "mop", "pop", "log", "box",
     "cup", "pup", "bus", "sun", "run", "bug", "hug", "mud", "fun", "cut",
+    "hand", "clap", "flag", "sand", "lamp", "crab",
+    "nest", "tent", "sled", "help", "desk", "belt",
+    "milk", "fish", "swim", "ship", "gift", "drip",
+    "frog", "stop", "drop", "sock", "pond", "spot",
+    "jump", "duck", "bump", "drum", "hunt", "plus",
+    "stamp", "plant", "grass", "snack", "crash", "black",
+    "dress", "smell", "spend", "fresh", "blend", "shell",
+    "drink", "brick", "print", "swing", "stick", "bring",
+    "clock", "frost", "stomp", "block", "chomp", "blond",
+    "truck", "crush", "stump", "brush", "plump", "grunt",
 ]
 
 # Isolated phonics sounds (not letter names): "deh" "o" "geh" … dog
@@ -88,13 +98,25 @@ async def save_audio(text, path, retries=4, rate=RATE, pitch=PITCH):
 async def main():
     jobs = []
     for word in WORDS:
-        jobs.append((word, WORDS_DIR / f"{word}.mp3", RATE, PITCH))
+        path = WORDS_DIR / f"{word}.mp3"
+        if path.exists() and path.stat().st_size > 0:
+            continue
+        jobs.append((word, path, RATE, PITCH))
     for letter, spoken in LETTER_SOUNDS.items():
-        jobs.append((spoken, SOUNDS_DIR / f"{letter}.mp3", SOUND_RATE, SOUND_PITCH))
+        path = SOUNDS_DIR / f"{letter}.mp3"
+        if path.exists():
+            continue
+        jobs.append((spoken, path, SOUND_RATE, SOUND_PITCH))
     for slug, spoken in PHRASES.items():
-        jobs.append((spoken, PHRASES_DIR / f"{slug}.mp3", RATE, PITCH))
+        path = PHRASES_DIR / f"{slug}.mp3"
+        if path.exists():
+            continue
+        jobs.append((spoken, path, RATE, PITCH))
     for slug, (spoken, rate, pitch) in SFX.items():
-        jobs.append((spoken, SFX_DIR / f"{slug}.mp3", rate, pitch))
+        path = SFX_DIR / f"{slug}.mp3"
+        if path.exists():
+            continue
+        jobs.append((spoken, path, rate, pitch))
 
     for text, path, rate, pitch in jobs:
         await save_audio(text, path, rate=rate, pitch=pitch)

@@ -1,4 +1,4 @@
-/** Short-vowel CVC words for early phonics. */
+/** Short-vowel words for early phonics: 3, 4, and 5 letters. */
 window.PHONICS_WORDS = {
   a: [
     { word: "cat", emoji: "🐱", hint: "a soft pet that says meow" },
@@ -11,6 +11,18 @@ window.PHONICS_WORDS = {
     { word: "tap", emoji: "🚰", hint: "water comes out of it" },
     { word: "bag", emoji: "👜", hint: "you carry things in it" },
     { word: "sad", emoji: "😢", hint: "how you feel when you cry" },
+    { word: "hand", emoji: "✋", hint: "you wave with it" },
+    { word: "clap", emoji: "👏", hint: "hit your hands together" },
+    { word: "flag", emoji: "🚩", hint: "waves on a pole" },
+    { word: "sand", emoji: "🏖️", hint: "tiny rocks at the beach" },
+    { word: "lamp", emoji: "💡", hint: "gives light in a room" },
+    { word: "crab", emoji: "🦀", hint: "a beach animal with claws" },
+    { word: "stamp", emoji: "📮", hint: "you stick it on a letter" },
+    { word: "plant", emoji: "🌱", hint: "a green thing that grows" },
+    { word: "grass", emoji: "🌿", hint: "green stuff in the yard" },
+    { word: "snack", emoji: "🍪", hint: "a little bit of food" },
+    { word: "crash", emoji: "💥", hint: "a loud bang" },
+    { word: "black", emoji: "⬛", hint: "the color of night" },
   ],
   e: [
     { word: "pen", emoji: "🖊️", hint: "you write with it" },
@@ -23,6 +35,18 @@ window.PHONICS_WORDS = {
     { word: "pet", emoji: "🐶", hint: "an animal you love" },
     { word: "leg", emoji: "🦵", hint: "helps you walk" },
     { word: "jet", emoji: "✈️", hint: "a fast airplane" },
+    { word: "nest", emoji: "🪺", hint: "a bird's home" },
+    { word: "tent", emoji: "⛺", hint: "you camp in it" },
+    { word: "sled", emoji: "🛷", hint: "slides on snow" },
+    { word: "help", emoji: "🆘", hint: "when you give a hand" },
+    { word: "desk", emoji: "🖥️", hint: "a table for school work" },
+    { word: "belt", emoji: "👖", hint: "holds up your pants" },
+    { word: "dress", emoji: "👗", hint: "a clothes kids can wear" },
+    { word: "smell", emoji: "👃", hint: "what your nose does" },
+    { word: "spend", emoji: "🪙", hint: "use money to buy things" },
+    { word: "fresh", emoji: "🥬", hint: "new and not old" },
+    { word: "blend", emoji: "🥤", hint: "mix things together" },
+    { word: "shell", emoji: "🐚", hint: "from the beach" },
   ],
   i: [
     { word: "pig", emoji: "🐷", hint: "a pink farm animal" },
@@ -35,6 +59,18 @@ window.PHONICS_WORDS = {
     { word: "zip", emoji: "🤐", hint: "closes a jacket" },
     { word: "kid", emoji: "🧒", hint: "a child like you" },
     { word: "win", emoji: "🏆", hint: "come in first place" },
+    { word: "milk", emoji: "🥛", hint: "a white drink" },
+    { word: "fish", emoji: "🐟", hint: "swims in the water" },
+    { word: "swim", emoji: "🏊", hint: "move in the water" },
+    { word: "ship", emoji: "🚢", hint: "a big boat" },
+    { word: "gift", emoji: "🎁", hint: "a present" },
+    { word: "drip", emoji: "💧", hint: "a falling drop of water" },
+    { word: "drink", emoji: "🧃", hint: "sip something" },
+    { word: "brick", emoji: "🧱", hint: "a hard block for building" },
+    { word: "print", emoji: "🖨️", hint: "make letters on paper" },
+    { word: "swing", emoji: "🛝", hint: "you go back and forth on it" },
+    { word: "stick", emoji: "🪵", hint: "a small piece of wood" },
+    { word: "bring", emoji: "📦", hint: "carry something with you" },
   ],
   o: [
     { word: "dog", emoji: "🐶", hint: "a pet that barks" },
@@ -47,6 +83,18 @@ window.PHONICS_WORDS = {
     { word: "pop", emoji: "🍿", hint: "a bursting sound" },
     { word: "log", emoji: "🪵", hint: "a piece of a tree" },
     { word: "box", emoji: "📦", hint: "you put toys inside" },
+    { word: "frog", emoji: "🐸", hint: "a green jumper that says ribbit" },
+    { word: "stop", emoji: "🛑", hint: "do not go" },
+    { word: "drop", emoji: "💧", hint: "let something fall" },
+    { word: "sock", emoji: "🧦", hint: "you wear it on your foot" },
+    { word: "pond", emoji: "🏞️", hint: "a small pool of water" },
+    { word: "spot", emoji: "🔘", hint: "a little dot" },
+    { word: "clock", emoji: "⏰", hint: "tells you the time" },
+    { word: "frost", emoji: "❄️", hint: "icy white on a cold morning" },
+    { word: "stomp", emoji: "🦶", hint: "stomp your feet" },
+    { word: "block", emoji: "🧱", hint: "a cube you can stack" },
+    { word: "chomp", emoji: "😬", hint: "a big bite" },
+    { word: "blond", emoji: "👱", hint: "light yellow hair" },
   ],
   u: [
     { word: "cup", emoji: "🥤", hint: "you drink from it" },
@@ -59,6 +107,18 @@ window.PHONICS_WORDS = {
     { word: "mud", emoji: "🟤", hint: "wet dirt" },
     { word: "fun", emoji: "🎉", hint: "when you feel happy playing" },
     { word: "cut", emoji: "✂️", hint: "snip with scissors" },
+    { word: "jump", emoji: "🦘", hint: "spring up off the ground" },
+    { word: "duck", emoji: "🦆", hint: "a bird that swims" },
+    { word: "bump", emoji: "🤕", hint: "a little knock" },
+    { word: "drum", emoji: "🥁", hint: "you tap it to make music" },
+    { word: "hunt", emoji: "🔍", hint: "look for something" },
+    { word: "plus", emoji: "➕", hint: "the add sign" },
+    { word: "truck", emoji: "🚚", hint: "a big car that carries things" },
+    { word: "crush", emoji: "🪨", hint: "squash something flat" },
+    { word: "stump", emoji: "🌳", hint: "what's left of a cut tree" },
+    { word: "brush", emoji: "🪥", hint: "you use it on teeth or hair" },
+    { word: "plump", emoji: "🍑", hint: "round and a little fat" },
+    { word: "grunt", emoji: "🐗", hint: "a short pig sound" },
   ],
 };
 
@@ -70,3 +130,12 @@ window.VOWEL_LABELS = {
   u: { title: "Short U", sound: "/u/ as in umbrella", emoji: "☂️" },
   mix: { title: "Mix It Up", sound: "all short vowels", emoji: "🌈" },
 };
+
+window.LENGTH_LABELS = {
+  3: { title: "3 letters", sub: "cat, dog, sun", emoji: "3️⃣" },
+  4: { title: "4 letters", sub: "frog, jump, milk", emoji: "4️⃣" },
+  5: { title: "5 letters", sub: "stamp, truck, drink", emoji: "5️⃣" },
+  mix: { title: "Mix lengths", sub: "3, 4, and 5 letters", emoji: "🎲" },
+};
+
+window.ROUND_COUNTS = [5, 10, 15];
