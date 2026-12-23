@@ -138,4 +138,4 @@ window.LENGTH_LABELS = {
   mix: { title: "Mix lengths", sub: "3, 4, and 5 letters", emoji: "🎲" },
 };
 
-window.ROUND_COUNTS = [5, 10, 15];
+window.ROUND_SIZE = 10;

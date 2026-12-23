@@ -70,6 +70,9 @@ SOUND_PITCH = "+2Hz"
 PHRASES = {
     "you-did-it": "You did it! Great spelling!",
     "great-job": "Great job!",
+    "superstar": "Wow! You are a spelling superstar!",
+    "nice-work": "Nice work! Let's play again!",
+    "keep-trying": "Good try! Practice makes you stronger!",
 }
 
 SFX = {

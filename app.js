@@ -29,7 +29,6 @@
     game: "sound-boxes",
     vowel: "a",
     length: 3,
-    roundCount: 5,
     queue: [],
     index: 0,
     stars: 0,
@@ -74,7 +73,7 @@
   let speakToken = 0;
 
   function audioUrl(kind, name) {
-    return `audio/${kind}/${name}.mp3?v=phonics3`;
+    return `audio/${kind}/${name}.mp3?v=phonics4`;
   }
 
   function getAudio(src) {
@@ -141,7 +140,9 @@
       .flat()
       .map((item) => item.word);
     [...new Set(words)].forEach((word) => getAudio(audioUrl("words", word)));
-    ["you-did-it", "great-job"].forEach((name) => getAudio(audioUrl("phrases", name)));
+    ["you-did-it", "great-job", "superstar", "nice-work", "keep-trying"].forEach((name) =>
+      getAudio(audioUrl("phrases", name))
+    );
     getAudio(audioUrl("sfx", "yay"));
   }
 
@@ -250,12 +251,7 @@
         </div>
 
         <div class="panel">
-          <h2>3. How many words?</h2>
-          <div class="grid count-grid" id="count-picks"></div>
-        </div>
-
-        <div class="panel">
-          <h2>4. Pick a game</h2>
+          <h2>3. Pick a game</h2>
           <div class="grid" id="game-picks"></div>
         </div>
 
@@ -305,23 +301,6 @@
       lengthPicks.appendChild(btn);
     });
 
-    const countPicks = app.querySelector("#count-picks");
-    window.ROUND_COUNTS.forEach((count) => {
-      const btn = document.createElement("button");
-      btn.className = `choice${state.roundCount === count ? " selected" : ""}`;
-      btn.type = "button";
-      btn.innerHTML = `
-        <span class="emoji">${count === 5 ? "🖐️" : count === 10 ? "🔟" : "🎯"}</span>
-        <span class="label">${count} words</span>
-        <span class="sub">${count === 5 ? "a short round" : count === 10 ? "a medium round" : "a long round"}</span>
-      `;
-      btn.addEventListener("click", () => {
-        state.roundCount = count;
-        renderHome();
-      });
-      countPicks.appendChild(btn);
-    });
-
     const gamePicks = app.querySelector("#game-picks");
     GAMES.forEach((game) => {
       const btn = document.createElement("button");
@@ -343,7 +322,7 @@
   }
 
   function startGame() {
-    state.queue = pickWords(state.vowel, state.length, state.roundCount);
+    state.queue = pickWords(state.vowel, state.length, window.ROUND_SIZE);
     state.index = 0;
     state.stars = 0;
     state.screen = "play";
@@ -365,7 +344,7 @@
         <div class="topbar">
           <button class="icon-btn" id="home-btn" aria-label="Back home">← Home</button>
           <div class="progress">${state.index + 1} / ${state.queue.length}</div>
-          <div class="progress">⭐ ${state.stars}</div>
+          <button class="pill-btn skip-btn" id="skip-btn">Skip →</button>
         </div>
         <div class="game-card" id="game-root"></div>
         <div class="star-row" id="star-row"></div>
@@ -377,6 +356,7 @@
       state.screen = "home";
       render();
     });
+    app.querySelector("#skip-btn").addEventListener("click", skipWord);
 
     const root = app.querySelector("#game-root");
     if (state.game === "sound-boxes") mountSoundBoxes(root, item);
@@ -384,7 +364,7 @@
     else mountBuild(root, item);
 
     const starRow = app.querySelector("#star-row");
-    starRow.textContent = "⭐".repeat(state.stars);
+    starRow.textContent = `Score: ${state.stars} / ${state.queue.length}`;
   }
 
   function mountPrompt(root, item, title) {
@@ -651,6 +631,18 @@
   }
 
   let advancing = false;
+
+  function goToNextWord(delay) {
+    setTimeout(() => {
+      state.index += 1;
+      advancing = false;
+      if (state.index >= state.queue.length) {
+        state.screen = "done";
+      }
+      render();
+    }, delay);
+  }
+
   function succeed() {
     if (advancing) return;
     advancing = true;
@@ -659,31 +651,77 @@
     playYaySound();
     showToast("Yay!");
     const starRow = document.getElementById("star-row");
-    if (starRow) starRow.textContent = "⭐".repeat(state.stars);
-    setTimeout(() => {
-      state.index += 1;
-      advancing = false;
-      if (state.index >= state.queue.length) {
-        state.screen = "done";
-      }
-      render();
-    }, 1500);
+    if (starRow) starRow.textContent = `Score: ${state.stars} / ${state.queue.length}`;
+    goToNextWord(1500);
+  }
+
+  function skipWord() {
+    if (advancing) return;
+    advancing = true;
+    cancelSpeech();
+    showToast("Skipped — no point");
+    goToNextWord(450);
+  }
+
+  function scoreMessage(score) {
+    if (score >= 8) {
+      return {
+        emoji: "🌟",
+        title: "Superstar!",
+        body: "Amazing spelling! You crushed this round.",
+        phrase: "superstar",
+        celebrate: true,
+      };
+    }
+    if (score >= 5) {
+      return {
+        emoji: "💪",
+        title: "Nice work!",
+        body: "You're getting stronger. Let's try another round!",
+        phrase: "nice-work",
+        celebrate: false,
+      };
+    }
+    return {
+      emoji: "🌱",
+      title: "Keep going!",
+      body: "Every try helps you grow. You can do it!",
+      phrase: "keep-trying",
+      celebrate: false,
+    };
+  }
+
+  function animateScore(el, target) {
+    const start = performance.now();
+    const duration = 900;
+    function tick(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - (1 - t) * (1 - t);
+      el.textContent = String(Math.round(eased * target));
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
   }
 
   function renderDone() {
+    const total = state.queue.length || window.ROUND_SIZE;
+    const score = state.stars;
+    const msg = scoreMessage(score);
     app.innerHTML = `
       <section class="screen done-card game-card">
-        <p class="prompt-emoji">🌟</p>
-        <h1>You did it!</h1>
-        <p>You earned ${state.stars} star${state.stars === 1 ? "" : "s"} spelling with sounds.</p>
+        <p class="prompt-emoji score-pop">${msg.emoji}</p>
+        <p class="score-line"><span id="score-n">0</span> / ${total}</p>
+        <h1 class="score-title">${msg.title}</h1>
+        <p>${msg.body}</p>
         <div class="actions">
           <button class="primary-btn" id="again-btn">Play again</button>
           <button class="pill-btn" id="home-btn">Choose a new game</button>
         </div>
       </section>
     `;
-    burstConfetti();
-    speakPhrase("you-did-it");
+    animateScore(app.querySelector("#score-n"), score);
+    if (msg.celebrate) burstConfetti();
+    speakPhrase(msg.phrase);
     app.querySelector("#again-btn").addEventListener("click", startGame);
     app.querySelector("#home-btn").addEventListener("click", () => {
       cancelSpeech();
